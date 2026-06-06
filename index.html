@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Próximamente | Nutri Myriam Magda</title>
+  <meta name="description" content="Algo increíble está por llegar. RESET 14 Días y RETO 21 Días con Nutri Myriam Magda." />
+  <meta name="robots" content="noindex, nofollow" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,600&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --burgundy:  #631313;
+      --rose:      #bb3b43;
+      --blush:     #ffe3ea;
+      --cream:     #f0eae2;
+      --pink-mid:  #febdc6;
+      --pink-soft: #efc7cc;
+      --charcoal:  #424141;
+      --white:     #ffffff;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      height: 100%;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: var(--burgundy);
+      color: var(--white);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* ── Background texture & orbs ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 70% 60% at 80% 20%, rgba(187,59,67,.35) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 50% at 10% 80%, rgba(254,189,198,.12) 0%, transparent 55%),
+        linear-gradient(160deg, #3d0b0b 0%, var(--burgundy) 50%, #1a0303 100%);
+      z-index: 0;
+    }
+
+    /* Subtle dot pattern */
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: radial-gradient(rgba(255,255,255,.06) 1px, transparent 1px);
+      background-size: 28px 28px;
+      z-index: 0;
+    }
+
+    /* Floating decorative circles */
+    .orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(60px);
+      opacity: .18;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .orb-1 {
+      width: 500px; height: 500px;
+      background: var(--rose);
+      top: -150px; right: -100px;
+      animation: drift 14s ease-in-out infinite alternate;
+    }
+    .orb-2 {
+      width: 360px; height: 360px;
+      background: var(--pink-mid);
+      bottom: -100px; left: -80px;
+      animation: drift 18s ease-in-out infinite alternate-reverse;
+    }
+
+    @keyframes drift {
+      from { transform: translate(0, 0) scale(1); }
+      to   { transform: translate(30px, 20px) scale(1.06); }
+    }
+
+    /* ── Main card ── */
+    .card {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: clamp(2.5rem, 6vw, 4rem) clamp(2rem, 6vw, 5rem);
+      max-width: 680px;
+      width: 92vw;
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: 28px;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 32px 80px rgba(0,0,0,.4);
+      animation: rise .9s cubic-bezier(.22,1,.36,1) both;
+    }
+
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(36px); }
+      to   { opacity: 1; transform: none; }
+    }
+
+    /* ── Logo / wordmark ── */
+    .wordmark {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1rem, 2.5vw, 1.2rem);
+      font-weight: 400;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--pink-mid);
+      margin-bottom: 2rem;
+      opacity: .9;
+    }
+
+    /* ── Divider ── */
+    .divider {
+      width: 48px;
+      height: 2px;
+      background: linear-gradient(90deg, var(--rose), var(--pink-mid));
+      border-radius: 2px;
+      margin: 0 auto 2rem;
+    }
+
+    /* ── Headline ── */
+    .headline {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.4rem, 7vw, 4rem);
+      font-weight: 900;
+      line-height: 1.1;
+      margin-bottom: 1rem;
+      color: var(--white);
+    }
+    .headline em {
+      color: var(--pink-mid);
+      font-style: italic;
+    }
+
+    /* ── Subheadline ── */
+    .sub {
+      font-size: clamp(.9rem, 2vw, 1.05rem);
+      font-weight: 400;
+      color: rgba(255,255,255,.65);
+      line-height: 1.7;
+      max-width: 480px;
+      margin: 0 auto 2.5rem;
+    }
+
+    /* ── Check back note ── */
+    .check-back {
+      font-size: .88rem;
+      color: rgba(255,255,255,.5);
+      letter-spacing: .04em;
+      margin-bottom: 2rem;
+      font-style: italic;
+    }
+
+    /* ── Store link ── */
+    .store-link {
+      display: inline-flex;
+      align-items: center;
+      gap: .55rem;
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.15);
+      color: var(--pink-mid);
+      font-size: .85rem;
+      font-weight: 600;
+      letter-spacing: .04em;
+      padding: .7rem 1.6rem;
+      border-radius: 50px;
+      margin-bottom: 2rem;
+      transition: background .2s, transform .2s, border-color .2s;
+      text-decoration: none;
+    }
+    .store-link:hover {
+      background: rgba(255,255,255,.14);
+      border-color: var(--pink-mid);
+      transform: translateY(-2px);
+    }
+    .store-link svg {
+      width: 16px;
+      height: 16px;
+      fill: var(--pink-mid);
+      flex-shrink: 0;
+    }
+
+    /* ── Social links ── */
+    .social-row {
+      display: flex;
+      justify-content: center;
+      gap: .9rem;
+      margin-bottom: 2rem;
+    }
+
+    .social-link {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: rgba(255,255,255,.07);
+      border: 1px solid rgba(255,255,255,.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background .2s, transform .2s;
+    }
+    .social-link:hover { background: var(--rose); transform: translateY(-2px); }
+    .social-link svg { fill: var(--white); width: 16px; height: 16px; }
+
+    /* ── Footer note ── */
+    .footer-note {
+      font-size: .72rem;
+      color: rgba(255,255,255,.22);
+      letter-spacing: .04em;
+    }
+    .footer-note a { color: rgba(255,255,255,.35); text-decoration: none; }
+    .footer-note a:hover { color: var(--pink-mid); }
+
+  </style>
+</head>
+<body>
+
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+
+  <div class="card">
+
+    <div class="wordmark">Nutri Myriam Magda</div>
+    <div class="divider"></div>
+
+    <h1 class="headline">
+      Algo increíble<br/>
+      está <em>por llegar.</em>
+    </h1>
+
+    <p class="sub">
+      El nuevo hogar del <strong>RESET 14 Días</strong> y el <strong>RETO 21 Días</strong> está en construcción.
+      Pronto tendrás acceso a todo lo que necesitas para recuperar el control de tu bienestar.
+    </p>
+
+    <p class="check-back">¡Vuelve pronto — actualizamos esta página con frecuencia!</p>
+
+    <a href="https://www.nutrinenas.com" class="store-link" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4zM3 6h18M16 10a4 4 0 0 1-8 0"/></svg>
+      Tienda NutriNenas
+    </a>
+
+    <!-- Social -->
+    <div class="social-row">
+      <a href="https://www.facebook.com/nutrimyriammagda" class="social-link" target="_blank" rel="noopener" aria-label="Facebook">
+        <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+      </a>
+      <a href="https://www.instagram.com/nutrimyriammagda/" class="social-link" target="_blank" rel="noopener" aria-label="Instagram">
+        <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="4" fill="#631313"/><circle cx="17.5" cy="6.5" r="1" fill="#631313"/></svg>
+      </a>
+      <a href="https://www.youtube.com/@nutrimyriammagda" class="social-link" target="_blank" rel="noopener" aria-label="YouTube">
+        <svg viewBox="0 0 24 24"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.97C18.88 4 12 4 12 4s-6.88 0-8.59.47A2.78 2.78 0 0 0 1.46 6.42 29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58 2.78 2.78 0 0 0 1.95 1.97C5.12 20 12 20 12 20s6.88 0 8.59-.47a2.78 2.78 0 0 0 1.95-1.97A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" fill="#631313"/></svg>
+      </a>
+      <a href="https://www.tiktok.com/@nutricoachmagda" class="social-link" target="_blank" rel="noopener" aria-label="TikTok">
+        <svg viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.19 8.19 0 0 0 4.78 1.52V6.76a4.85 4.85 0 0 1-1.01-.07z"/></svg>
+      </a>
+    </div>
+
+    <p class="footer-note">
+      © 2025 Coach Magda LLC. &nbsp;·&nbsp;
+      <a href="https://www.myriammagda.com" target="_blank" rel="noopener">myriammagda.com</a>
+    </p>
+
+  </div>
+
+
+</body>
+</html>
